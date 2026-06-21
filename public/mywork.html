@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Works | Malaika Muneer</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      font-family: "Geist", sans-serif;
+      --accentColor: #c2a4ff;
+      --backgroundColor: #0b080c;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--backgroundColor);
+      color: #eae5ec;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Page ─── */
+    .mw-page {
+      padding: 60px 40px 80px;
+      box-sizing: border-box;
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ─── Back Button ─── */
+    .mw-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 15px;
+      padding: 10px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      margin-bottom: 50px;
+      cursor: pointer;
+    }
+
+    .mw-back:hover {
+      color: var(--accentColor);
+      border-color: var(--accentColor);
+      background: rgba(194, 164, 255, 0.06);
+    }
+
+    /* ─── Hero ─── */
+    .mw-hero {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .mw-hero-tag {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accentColor);
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .mw-hero-title {
+      font-size: 72px;
+      font-weight: 500;
+      color: #fff;
+      margin: 0 0 18px;
+      line-height: 1.1;
+    }
+
+    .mw-hero-title span {
+      color: var(--accentColor);
+    }
+
+    .mw-hero-sub {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.45);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ─── Grid ─── */
+    .mw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 28px;
+      margin: 0 auto;
+    }
+
+    /* ─── Card ─── */
+    .mw-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .mw-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accentColor);
+      box-shadow: 0 20px 50px rgba(194, 164, 255, 0.12);
+    }
+
+    /* Card Number */
+    .mw-card-num {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accentColor);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      padding: 4px 12px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+    /* Card Image */
+    .mw-card-img {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      overflow: hidden;
+      background-color: #151117;
+    }
+
+    .mw-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .mw-card:hover .mw-card-img img {
+      transform: scale(1.06);
+    }
+
+    .mw-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(11, 8, 12, 0.7) 100%);
+      pointer-events: none;
+    }
+
+    /* Card Body */
+    .mw-card-body {
+      padding: 22px 24px 26px;
+    }
+
+    .mw-card-badge {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accentColor);
+      background: rgba(194, 164, 255, 0.08);
+      border: 1px solid rgba(194, 164, 255, 0.15);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .mw-card-title {
+      font-size: 21px;
+      font-weight: 500;
+      color: #fff;
+      margin: 0 0 10px;
+    }
+
+    .mw-card-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.65;
+      margin: 0 0 16px;
+    }
+
+    .mw-card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 14px;
+    }
+
+    .mw-card-tech {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+      margin: 0;
+    }
+
+    /* ─── Footer CTA ─── */
+    .mw-footer {
+      text-align: center;
+      margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mw-footer p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 20px;
+    }
+
+    .mw-footer-btn {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 500;
+      color: #000;
+      background: var(--accentColor);
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .mw-footer-btn:hover {
+      color: #000;
+      box-shadow: 0 0 20px rgba(194, 164, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Responsive ─── */
+    @media only screen and (max-width: 768px) {
+      .mw-page {
+        padding: 40px 18px 60px;
+      }
+
+      .mw-hero-title {
+        font-size: 44px;
+      }
+
+      .mw-hero-sub {
+        font-size: 15px;
+      }
+
+      .mw-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .mw-hero {
+        margin-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mw-page">
+    <!-- Back button -->
+    <a href="index.html" class="mw-back">
+      ← Back to Home
+    </a>
+
+    <!-- Header -->
+    <div class="mw-hero">
+      <p class="mw-hero-tag">Portfolio</p>
+      <h1 class="mw-hero-title">
+        All <span>Works</span>
+      </h1>
+      <p class="mw-hero-sub">
+        A complete collection of projects I've built — from full-stack platforms to interactive web apps.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="mw-grid">
+      <!-- Project 1 -->
+      <div class="mw-card">
+        <div class="mw-card-num">01</div>
+        <div class="mw-card-img">
+          <img src="images/darwaza.png" alt="Darwaza">
+          <div class="mw-card-overlay"></div>
+        </div>
+        <div class="mw-card-body">
+          <span class="mw-card-badge">Web Development</span>
+          <h3 class="mw-card-title">Darwaza</h3>
+          <p class="mw-card-desc">A modern and responsive restaurant website designed to showcase menus, services, and provide an elegant user experience.</p>
+          <div class="mw-card-footer">
+            <p class="mw-card-tech">HTML, CSS, JavaScript</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="mw-card">
+        <div class="mw-card-num">02</div>
+        <div class="mw-card-img">
+          <img src="images/bloodlink.svg" alt="BloodLink">
+          <div class="mw-card-overlay"></div>
+        </div>
+        <div class="mw-card-body">
+          <span class="mw-card-badge">Web Application</span>
+          <h3 class="mw-card-title">BloodLink</h3>
+          <p class="mw-card-desc">A blood donation platform connecting donors with patients in need. It streamlines the donation process and helps save lives.</p>
+          <div class="mw-card-footer">
+            <p class="mw-card-tech">React, Node.js</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="mw-card">
+        <div class="mw-card-num">03</div>
+        <div class="mw-card-img">
+          <img src="images/career_portal.png" alt="Career Portal">
+          <div class="mw-card-overlay"></div>
+        </div>
+        <div class="mw-card-body">
+          <span class="mw-card-badge">Web Application</span>
+          <h3 class="mw-card-title">Career Portal</h3>
+          <p class="mw-card-desc">A comprehensive platform offering multiple career guidelines and professional counseling to help students and professionals make informed decisions.</p>
+          <div class="mw-card-footer">
+            <p class="mw-card-tech">React, Web</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="mw-card">
+        <div class="mw-card-num">04</div>
+        <div class="mw-card-img">
+          <img src="images/ecommerce.svg" alt="E-Commerce Website">
+          <div class="mw-card-overlay"></div>
+        </div>
+        <div class="mw-card-body">
+          <span class="mw-card-badge">Full Stack</span>
+          <h3 class="mw-card-title">E-Commerce Website</h3>
+          <p class="mw-card-desc">A fully functional e-commerce platform featuring product listings, shopping cart, and secure checkout processes.</p>
+          <div class="mw-card-footer">
+            <p class="mw-card-tech">PHP, Laravel, MySQL</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="mw-card">
+        <div class="mw-card-num">05</div>
+        <div class="mw-card-img">
+          <img src="images/expense_tracker.png" alt="Expense Tracker">
+          <div class="mw-card-overlay"></div>
+        </div>
+        <div class="mw-card-body">
+          <span class="mw-card-badge">Web Application</span>
+          <h3 class="mw-card-title">Expense Tracker</h3>
+          <p class="mw-card-desc">A web application to help users track their daily expenses, manage budgets, and visualize their spending habits.</p>
+          <div class="mw-card-footer">
+            <p class="mw-card-tech">JavaScript, React</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="mw-card">
+        <div class="mw-card-num">06</div>
+        <div class="mw-card-img">
+          <img src="images/master_typing.svg" alt="Master Typing">
+          <div class="mw-card-overlay"></div>
+        </div>
+        <div class="mw-card-body">
+          <span class="mw-card-badge">Web Application</span>
+          <h3 class="mw-card-title">Master Typing</h3>
+          <p class="mw-card-desc">An interactive web app designed to help users improve their typing speed and accuracy through practice and tests.</p>
+          <div class="mw-card-footer">
+            <p class="mw-card-tech">HTML, CSS, JavaScript</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer CTA -->
+    <div class="mw-footer">
+      <p>Want to collaborate on something cool?</p>
+      <a href="index.html#contact" class="mw-footer-btn">
+        Get in Touch →
+      </a>
+    </div>
+  </div>
+</body>
+</html>

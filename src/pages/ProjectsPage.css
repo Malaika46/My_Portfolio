@@ -1,0 +1,202 @@
+.pp-container {
+  min-height: 100vh;
+  background-color: var(--backgroundColor);
+  color: #fff;
+  padding: 40px 5%;
+  font-family: "Geist", sans-serif;
+  overflow-x: hidden;
+}
+
+.pp-nav {
+  padding-bottom: 40px;
+}
+
+.pp-back-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.pp-back-btn:hover {
+  background: var(--accentColor);
+  color: #000;
+  border-color: var(--accentColor);
+}
+
+.pp-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.pp-title {
+  font-size: 60px;
+  font-weight: 500;
+  margin: 0 0 20px 0;
+}
+
+.pp-title span {
+  color: var(--accentColor);
+}
+
+.pp-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.pp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pp-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pp-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accentColor);
+  box-shadow: 0 10px 40px rgba(194, 164, 255, 0.15);
+}
+
+.pp-card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.pp-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pp-card:hover .pp-card-image {
+  transform: scale(1.05);
+}
+
+.pp-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pp-card:hover .pp-card-overlay {
+  opacity: 1;
+}
+
+.pp-view-btn {
+  background: var(--accentColor);
+  color: #000;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-weight: 500;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.pp-card:hover .pp-view-btn {
+  transform: translateY(0);
+}
+
+.pp-card-content {
+  padding: 30px;
+}
+
+.pp-card-category {
+  color: var(--accentColor);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.pp-card-title {
+  font-size: 24px;
+  margin: 0 0 15px 0;
+  font-weight: 500;
+}
+
+.pp-card-desc {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+}
+
+.pp-card-tech {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.3);
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pp-footer {
+  text-align: center;
+  margin-top: 100px;
+  padding-top: 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pp-footer h2 {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+.pp-contact-btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pp-contact-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .pp-title {
+    font-size: 40px;
+  }
+  .pp-grid {
+    grid-template-columns: 1fr;
+  }
+  .pp-header {
+    margin-bottom: 50px;
+  }
+}

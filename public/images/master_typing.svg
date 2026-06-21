@@ -1,0 +1,25 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgTyping" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0b2e" />
+      <stop offset="100%" stop-color="#44337a" />
+    </linearGradient>
+    <filter id="glassTyping" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  <rect width="100%" height="100%" fill="url(#bgTyping)" />
+  
+  <circle cx="200" cy="500" r="100" fill="#805ad5" opacity="0.4" filter="url(#glassTyping)"/>
+  <circle cx="600" cy="100" r="150" fill="#9f7aea" opacity="0.3" filter="url(#glassTyping)"/>
+  
+  <rect x="150" y="200" width="500" height="200" rx="20" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="2" filter="url(#glassTyping)" />
+  
+  <text x="400" y="290" font-family="'Inter', 'Segoe UI', sans-serif" font-size="54" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="2">MASTER TYPING</text>
+  
+  <text x="400" y="340" font-family="'Inter', 'Segoe UI', sans-serif" font-size="22" font-weight="300" fill="#e9d8fd" text-anchor="middle" letter-spacing="1">Interactive Web App</text>
+  
+  <rect x="360" y="370" width="80" height="4" rx="2" fill="#b794f4" />
+</svg>
