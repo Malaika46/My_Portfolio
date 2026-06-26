@@ -60,10 +60,32 @@ const Loading = ({ percent }: { percent: number }) => {
         </div>
       </div>
       <div className="loading-screen">
+        <div className="loading-orb2"></div>
+
+        {/* Floating particles */}
+        <div className="loader-particles">
+          {[...Array(18)].map((_, i) => (
+            <div className="loader-particle" key={i} style={{ "--i": i } as React.CSSProperties}></div>
+          ))}
+        </div>
+
+        {/* Orbit rings */}
+        <div className={`loader-orbit-wrap ${clicked && "loader-orbit-out"}`}>
+          <div className="loader-orbit loader-orbit-1"></div>
+          <div className="loader-orbit loader-orbit-2"></div>
+          <div className="loader-orbit-dot loader-orbit-dot-1"></div>
+          <div className="loader-orbit-dot loader-orbit-dot-2"></div>
+          {/* Pulse rings */}
+          <div className="loader-pulse"></div>
+          <div className="loader-pulse loader-pulse-2"></div>
+        </div>
+
         <div className="loading-marquee">
-          <Marquee>
-            <span>&nbsp; Web Developer &nbsp;</span> <span>&nbsp; Full Stack Developer &nbsp;</span>
-            <span>&nbsp; Frontend Developer &nbsp;</span> <span>&nbsp; Full Stack Developer &nbsp;</span>
+          <Marquee speed={80}>
+            <span className="marquee-filled">&nbsp; Web Developer &nbsp;</span>
+            <span className="marquee-stroke">&nbsp; Full Stack Developer &nbsp;</span>
+            <span className="marquee-filled">&nbsp; Frontend Developer &nbsp;</span>
+            <span className="marquee-stroke">&nbsp; Full Stack Developer &nbsp;</span>
           </Marquee>
         </div>
         <div
@@ -82,6 +104,9 @@ const Loading = ({ percent }: { percent: number }) => {
             </div>
             <div className="loading-content2">
               <span>Welcome</span>
+              <svg className="loading-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
             </div>
           </div>
         </div>

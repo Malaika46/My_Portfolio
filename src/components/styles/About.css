@@ -1,26 +1,31 @@
+/* ─── About Section ──────────────────────────────────────────────── */
 .about-section {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  place-items: center;
   position: relative;
   opacity: 1;
-  height: auto;
   width: var(--cWidth);
   margin: auto;
+  overflow: hidden;
+  box-sizing: border-box;
 }
+
+/* ─── Video ──────────────────────────────────────────────────────── */
 .about-video-container {
   width: 100%;
-  max-width: 380px;
+  max-width: 340px;
   margin: 20px auto;
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-shrink: 0;
   -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
   mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
   z-index: 1;
 }
+
 .about-video {
   width: 100%;
   height: auto;
@@ -28,14 +33,17 @@
   filter: drop-shadow(0 0 40px rgba(194, 164, 255, 0.4));
   border-radius: 8px;
 }
+
+/* ─── Text Content ───────────────────────────────────────────────── */
 .about-me {
-  padding: 40px 0px;
+  padding: 30px 16px;
   padding-bottom: 0;
   width: 100%;
-  max-width: calc(100% - 15px);
+  box-sizing: border-box;
 }
+
 .about-me h3 {
-  font-size: 18px;
+  font-size: 16px;
   text-transform: uppercase;
   letter-spacing: 4px;
   font-weight: 400;
@@ -44,11 +52,13 @@
 }
 
 .about-me p {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 26px;
+  line-height: 1.5;
   letter-spacing: 0.5px;
   word-spacing: 2px;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .about-me .split-word {
@@ -60,11 +70,12 @@
   display: block;
 }
 
+/* ─── Stats ──────────────────────────────────────────────────────── */
 .about-stats {
   display: flex;
-  gap: 30px;
-  margin-top: 40px;
-  margin-bottom: 30px;
+  gap: 24px;
+  margin-top: 36px;
+  margin-bottom: 28px;
   flex-wrap: wrap;
 }
 
@@ -75,7 +86,7 @@
 }
 
 .stat-box h4 {
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 700;
   color: var(--accentColor);
   margin: 0;
@@ -84,17 +95,19 @@
 }
 
 .stat-box span {
-  font-size: 14px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.7);
   letter-spacing: 1px;
   text-transform: uppercase;
   line-height: 1.4;
 }
 
+/* ─── CTA Buttons ────────────────────────────────────────────────── */
 .about-actions {
   display: flex;
   gap: 15px;
-  margin-top: 30px;
+  margin-top: 28px;
+  flex-wrap: wrap;
 }
 
 .about-btn {
@@ -131,74 +144,89 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
+/* ─── Tablet ─────────────────────────────────────────────────────── */
 @media only screen and (min-width: 600px) {
-  .about-section {
-    justify-content: center;
-  }
   .about-me {
-    width: 500px;
+    max-width: 520px;
+    padding: 40px 20px;
+    padding-bottom: 0;
   }
+
   .about-me h3 {
-    font-size: 22px;
+    font-size: 20px;
     letter-spacing: 6px;
   }
+
   .about-me p {
-    font-size: 28px;
-    line-height: 32px;
+    font-size: 24px;
+    line-height: 1.45;
   }
 }
+
 @media only screen and (min-width: 768px) {
   .about-me {
-    width: 500px;
-    max-width: calc(100% - 70px);
-    transform: translateY(0%);
+    max-width: 580px;
+    padding: 40px 24px;
+    padding-bottom: 0;
   }
+
   .about-me h3 {
-    font-size: 25px;
+    font-size: 22px;
     letter-spacing: 7px;
   }
+
   .about-me p {
-    font-size: 33px;
-    line-height: 36px;
-  }
-  .about-section {
-    opacity: 1;
+    font-size: 28px;
+    line-height: 1.45;
   }
 }
+
+/* ─── Desktop ────────────────────────────────────────────────────── */
 @media only screen and (min-width: 1025px) {
   .about-section {
-    width: var(--cWidth);
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    max-width: 1920px;
     height: var(--vh);
-    padding: 0px;
-    opacity: 1;
+    padding: 0;
+    gap: 40px;
   }
+
   .about-video-container {
-    width: 45%;
+    width: 42%;
+    max-width: 42%;
     height: 80vh;
     margin: 0;
     align-items: flex-end;
   }
+
   .about-video {
     height: 100%;
     width: auto;
     object-fit: contain;
   }
+
   .about-me {
-    padding: 0px;
-    width: 50%;
+    padding: 0;
+    width: 52%;
+    max-width: 52%;
+    flex-shrink: 0;
   }
+
   .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
+    font-size: clamp(20px, 1.8vw, 34px);
+    line-height: 1.45;
+  }
+
+  .stat-box h4 {
+    font-size: 40px;
   }
 }
+
+/* ─── Wide screens ───────────────────────────────────────────────── */
 @media only screen and (min-width: 1950px) {
   .about-me p {
-    font-size: 2.5rem;
-    line-height: 2.7rem;
+    font-size: 2.2rem;
+    line-height: 1.45;
   }
 }
