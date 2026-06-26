@@ -61,7 +61,7 @@ const About = () => {
 
         <div className="about-actions">
           <a data-href="#contact" href="#contact" className="about-btn primary">Let's Talk</a>
-          {/* <a href="/resume.pdf" target="_blank" className="about-btn secondary">Download Resume</a> */}
+          <a href="/Malaika_Muneer_Resume.pdf" target="_blank" rel="noopener noreferrer" className="about-btn secondary">Download Resume</a>
         </div>
       </div>
     </div>

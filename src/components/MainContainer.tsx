@@ -9,6 +9,7 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import TechStackNew from "./TechStackNew";
+import GlobalParticles from "./GlobalParticles";
 import setSplitText from "./utils/splitText";
 
 const MainContainer = ({ children }: PropsWithChildren) => {
@@ -31,6 +32,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
 
   return (
     <div className="container-main">
+      {/* Global floating tech icons — visible on every section */}
+      <GlobalParticles />
       <Cursor />
       <Navbar />
       <SocialIcons />

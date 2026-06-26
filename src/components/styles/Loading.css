@@ -250,7 +250,10 @@
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  opacity: 0.75;
+  opacity: 0.9;
+  color: #fb8dff;
+  -webkit-text-fill-color: #fb8dff;
+  text-shadow: 0 0 8px rgba(251, 141, 255, 0.6);
 }
 
 /* Blinking cursor */
@@ -426,73 +429,42 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   LOADER GAME (pong-like widget)
+   LOADER VISUALIZER (top-right audio wave animation)
    ══════════════════════════════════════════════════════════ */
-.loaderGame-container {
-  width: 200px;
-  transition: 0.3s;
-  height: 100px;
-  overflow: hidden;
-  position: relative;
-  transform: scale(0.4);
-  transform-origin: top right;
+.loader-visualizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 22px;
+  transition: opacity 0.3s ease;
 }
 
-.loader-out .loaderGame-container { opacity: 0; }
-
-.loaderGame-in {
-  width: 1200px;
-  position: absolute;
-  overflow: hidden;
-  left: 0;
-  animation: loaderGame 7s linear infinite;
+.loader-out .loader-visualizer {
+  opacity: 0;
 }
 
-@keyframes loaderGame {
-  0%   { transform: translateX(0px);    }
-  100% { transform: translateX(-300px); }
+.visualizer-bar {
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to top, #5400ff, #fb8dff);
+  border-radius: 3px;
+  animation: visualize 0.8s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px rgba(251, 141, 255, 0.5);
+  transform-origin: bottom;
 }
 
-.loaderGame-line {
-  float: left;
-  margin: 0 20px;
-  margin-bottom: 40px;
-  position: relative;
-  width: 10px;
-  height: 60px;
-  background-color: rgba(196, 129, 255, 0.2);
-  display: block;
-}
+.bar-1 { animation-delay: 0.1s; height: 60%; }
+.bar-2 { animation-delay: 0.3s; height: 100%; }
+.bar-3 { animation-delay: 0.2s; height: 80%; }
+.bar-4 { animation-delay: 0.4s; height: 50%; }
 
-.loaderGame-line:nth-child(2n) {
-  margin-top: 40px;
-  margin-bottom: 0;
-}
-
-.loaderGame-ball {
-  position: absolute;
-  left: 20%;
-  top: 0%;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  /* Pink-purple gradient ball */
-  background: radial-gradient(circle at 35% 35%, #e2b4ff, #c481ff, #fb8dff);
-  box-shadow: 0 0 10px rgba(251, 141, 255, 0.7);
-  animation: ball25 7s infinite;
-  transform: translateY(10px);
-  animation-timing-function: cubic-bezier(0.3, 1.18, 0.63, 1.28);
-}
-
-@keyframes ball25 {
-  0%   { transform: translateY(70px); }
-  15%  { transform: translateY(10px); }
-  30%  { transform: translateY(70px); }
-  45%  { transform: translateY(10px); }
-  67%  { transform: translateY(70px); }
-  80%  { transform: translateY(10px); }
-  90%  { transform: translateY(70px); }
-  100% { transform: translateY(70px); }
+@keyframes visualize {
+  0% {
+    transform: scaleY(0.3);
+  }
+  100% {
+    transform: scaleY(1.1);
+  }
 }
 
 /* ══════════════════════════════════════════════════════════

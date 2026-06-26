@@ -1,0 +1,78 @@
+/* ───────────────────────────────────────────────────────────────
+   GLOBAL FLOATING PARTICLES LAYER
+   Sits fixed behind the entire portfolio, visible on every section
+   ─────────────────────────────────────────────────────────────── */
+
+.global-particles-layer {
+  /* Fixed so it spans the whole viewport, behind all content */
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Don't block any clicks or scroll events */
+  user-select: none;
+}
+
+/* Each floating icon */
+.gp-icon {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  /* Desaturate so they look like subtle ghost icons, not distracting */
+  filter: grayscale(1) brightness(1.6) contrast(0.8);
+  /* Smooth drift + rotation animation */
+  animation: gpFloat linear infinite;
+  will-change: transform, opacity;
+  /* Round border for a polished look */
+  border-radius: 6px;
+}
+
+@keyframes gpFloat {
+  0% {
+    transform:
+      translate(0px, 0px)
+      rotate(var(--gp-rotate-start));
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--gp-opacity, 0.08);
+  }
+  50% {
+    transform:
+      translate(
+        calc(var(--gp-drift-x) * 0.5),
+        calc(var(--gp-drift-y) * 0.5)
+      )
+      rotate(
+        calc(var(--gp-rotate-start) + var(--gp-rotate-delta) * 0.5)
+      );
+  }
+  92% {
+    opacity: var(--gp-opacity, 0.08);
+  }
+  100% {
+    transform:
+      translate(var(--gp-drift-x), var(--gp-drift-y))
+      rotate(
+        calc(var(--gp-rotate-start) + var(--gp-rotate-delta))
+      );
+    opacity: 0;
+  }
+}
+
+/* On mobile, reduce count visually by hiding alternate icons
+   (no JS needed — just CSS nth-child) */
+@media (max-width: 768px) {
+  .gp-icon:nth-child(3n) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .gp-icon:nth-child(2n) {
+    display: none;
+  }
+}
