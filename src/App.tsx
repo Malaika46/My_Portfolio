@@ -16,15 +16,16 @@ const ScrollToTop = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-
-    if (pathname !== "/") {
+    if (pathname === "/") {
+      // On homepage, keep overflow hidden so Lenis controls everything
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "";
+    } else {
+      // On other pages (mywork, projects etc.) restore normal scroll
       document.body.style.overflow = "auto";
       document.body.style.overflowY = "auto";
       document.documentElement.style.overflow = "auto";
       document.documentElement.style.overflowY = "auto";
-    } else {
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "";
     }
   }, [pathname]);
 

@@ -16,11 +16,7 @@ interface LoadingType {
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
-  const [isLoading, setIsLoading] = useState(() => {
-    // Skip loading on mobile
-    if (window.innerWidth <= 768) return false;
-    return true;
-  });
+  const [isLoading, setIsLoading] = useState(true);
   const [loading, setLoading] = useState(0);
 
   const value = {
@@ -28,15 +24,17 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
     setIsLoading,
     setLoading,
   };
+
+  // On mobile, no 3D character is rendered so setProgress never gets called.
+  // We auto-run the progress bar here so the loading screen completes properly.
   useEffect(() => {
-    // Auto-start animations on mobile since there's no 3D model
     if (window.innerWidth <= 768) {
-      import("../components/utils/initialFX").then((module) => {
-        if (module.initialFX) {
-          setTimeout(() => {
-            module.initialFX();
-          }, 100);
-        }
+      import("../components/Loading").then((module) => {
+        const progress = module.setProgress((value) => setLoading(value));
+        // Simulate a short asset load then complete
+        setTimeout(() => {
+          progress.loaded();
+        }, 800);
       });
     }
   }, []);
